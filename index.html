@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #1976D2;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .phone {
+            background: #f0f2f5;
+            width: 100%;
+            max-width: 390px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #1976D2;
+            padding: 40px 24px 40px;
+            text-align: center;
+        }
+        .logo {
+            width: 70px; height: 70px;
+            background: white; border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex; align-items: center;
+            justify-content: center; font-size: 30px;
+        }
+        .header h1 { color: white; font-size: 22px; margin-bottom: 4px; }
+        .header p { color: #BBDEFB; font-size: 13px; }
+        .content {
+            background: white;
+            flex: 1;
+            border-radius: 24px 24px 0 0;
+            margin-top: -16px;
+            padding: 24px 20px;
+        }
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #999;
+            margin: 16px 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 13px 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 10px;
+            color: white;
+        }
+        .btn-icon { font-size: 20px; }
+        .btn-blue { background: #1976D2; }
+        .btn-light { background: #E3F2FD; color: #1976D2; }
+        .btn-green { background: #388E3C; }
+        .btn-orange { background: #F57C00; }
+        .btn-red { background: #D32F2F; }
+        .btn-purple { background: #7B1FA2; }
+        .btn-teal { background: #00796B; }
+        .divider { height: 1px; background: #eee; margin: 16px 0; }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <div class="header">
+            <div class="logo">&#128100;</div>
+            <h1>MyApp</h1>
+            <p>Selamat datang di aplikasi kami</p>
+        </div>
+        <div class="content">
+
+            <div class="section-title">Akun</div>
+            <a href="login.html" class="btn btn-blue">
+                <span class="btn-icon">&#128272;</span> Login
+            </a>
+            <a href="register.html" class="btn btn-light">
+                <span class="btn-icon">&#128221;</span> Register
+            </a>
+
+            <div class="divider"></div>
+            <div class="section-title">Fitur (Implicit Intent)</div>
+
+            <a href="https://maps.google.com/?q=Jayapura" class="btn btn-green" target="_blank">
+                <span class="btn-icon">&#128506;</span> Buka Google Maps
+            </a>
+
+            <a href="javascript:void(0)" class="btn btn-orange" onclick="bukaKamera()">
+                <span class="btn-icon">&#128247;</span> Buka Kamera
+            </a>
+
+            <a href="javascript:void(0)" class="btn btn-teal" onclick="kirimTeks()">
+                <span class="btn-icon">&#128228;</span> Kirim Teks ke Aplikasi Lain
+            </a>
+
+            <a href="https://www.detik.com" class="btn btn-red" target="_blank">
+                <span class="btn-icon">&#128240;</span> Buka Berita (Detik)
+            </a>
+
+            <a href="https://www.instagram.com" class="btn btn-purple" target="_blank">
+                <span class="btn-icon">&#128247;</span> Buka Instagram
+            </a>
+
+        </div>
+    </div>
+    <script>
+        function bukaKamera() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(function(stream) {
+                        alert('Kamera berhasil diakses!');
+                        stream.getTracks().forEach(track => track.stop());
+                    })
+                    .catch(function(err) {
+                        alert('Tidak bisa mengakses kamera: ' + err.message);
+                    });
+            } else {
+                alert('Browser tidak mendukung akses kamera');
+            }
+        }
+        function kirimTeks() {
+            const teks = prompt('Masukkan teks yang ingin dikirim:');
+            if (teks) {
+                if (navigator.share) {
+                    navigator.share({ title: 'Pesan dari MyApp', text: teks })
+                        .catch(err => alert('Gagal berbagi: ' + err));
+                } else {
+                    navigator.clipboard.writeText(teks).then(() => {
+                        alert('Teks berhasil disalin ke clipboard: "' + teks + '"');
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
